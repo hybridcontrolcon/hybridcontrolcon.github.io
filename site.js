@@ -27,7 +27,7 @@ const arEl=document.getElementById('area');if(arEl)arEl.innerHTML=apps.map(a=>`<
 if(document.getElementById('film')){
 const ch=[
  ['The problem','Your plant overshoots at every changeover, your vaccine budget runs short, your drones drift apart. Systems that switch and change are hard to keep under control.'],
- ['We listen','A free call under NDA with both founders. You explain the problem in your own words; we tell you honestly whether we can help.'],
+ ['We listen','A free call with us, under NDA. You explain the problem in your own words; we tell you honestly whether we can help.'],
  ['We build a model','We turn your data into a digital model of your system, using physics, machine learning or both, so solutions can be tested safely before anything touches the real operation.'],
  ['We design and test','We design the controller, policy or learning agent and test it in simulation until it keeps your system steady and inside its limits.'],
  ['You get it running','We hand over documented code and a clear report, and train your team. The solution is yours.'],
