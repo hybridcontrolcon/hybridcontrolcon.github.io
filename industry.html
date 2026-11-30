@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Industry | Hybrid Control Consulting</title>
+<meta name="description" content="Control, optimisation and machine learning for chemical, process and manufacturing industries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 20 L8 20 L8 6 L14 6 L14 16 L24 16" fill="none" stroke="#ff4f00" stroke-width="3" stroke-linejoin="round"/></svg>Hybrid Control Consulting</a>
+    <nav aria-label="Main"><a href="index.html">Home</a><a href="services.html">Services</a><a href="healthcare.html">Healthcare</a><a href="industry.html" aria-current="page">Industry</a><a href="robotics.html">Robotics</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <button class="btn ghost sm" id="th" type="button">Dark mode</button><a class="btn" href="contact.html">Send a problem</a>
+  </div>
+</header>
+<main>
+<section class="band pagehead"><div class="wrap"><h1>Industry</h1><p class="lead">Control, optimisation and machine learning for chemical, process and manufacturing plants, built on our funded research in reactor control.</p></div></section>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>How it works: one example, step by step</h2>
+    <p class="lead" style="margin-top:14px">A chemical reactor switches between product recipes. Each switch disturbs the temperature, and a controller tuned for one recipe overshoots in the next. Here is how we solve it.</p>
+    <div class="hc">
+      <ol class="hsteps"><li><em>1</em><div><h3>Start from the data</h3><p>Temperatures, flows, recipe schedules and alarm logs from your historian or control system.</p></div></li><li><em>2</em><div><h3>Build a model of each mode</h3><p>A reactor model for every recipe or operating mode, fitted to your plant data.</p></div></li><li><em>3</em><div><h3>Design a robust predictive controller</h3><p>A model predictive controller that plans ahead and respects temperature, flow and actuator limits in every mode, even with disturbances.</p></div></li><li><em>4</em><div><h3>Test across many switching sequences</h3><p>Simulation over many recipe orders and disturbance scenarios, with written stability and feasibility checks.</p></div></li><li><em>5</em><div><h3>Integrate and train</h3><p>Code ready to connect to your existing control system, documentation and training for your engineers.</p></div></li></ol>
+      <figure class="hfig">
+        <svg id="pcfig" viewBox="0 0 480 300" role="img" aria-label="Chart of reactor temperature deviation over one hour with three recipe changes: without our controller it overshoots past the safety limit after each change; with our controller it stays inside the limits"></svg>
+        <figcaption>Illustrative simulation. Grey: temperature deviation with a conventionally tuned controller. Orange: with a robust predictive controller, kept within the safety limits at every recipe change.</figcaption>
+      </figure>
+    </div>
+    <h2 style="margin-top:48px">Where else we help in this sector</h2>
+    <div class="huses"><div><h3>Chemical plants</h3><p>Recipe changeovers, start-ups and shutdowns without off-spec product.</p></div><div><h3>Multi-reactor plants</h3><p>Coordinated control of linked reactors that share feeds and limits.</p></div><div><h3>Pharmaceutical manufacturing</h3><p>Tight control of batch and continuous processes with strict quality limits.</p></div><div><h3>Food and beverage</h3><p>Temperature and mixing control across changing product lines.</p></div><div><h3>Water treatment</h3><p>Chemical dosing and flow control under changing demand and inflow.</p></div><div><h3>Energy-intensive processes</h3><p>Lower energy use by operating closer to limits, safely.</p></div></div>
+  </div>
+</section>
+<section class="band dark"><div class="wrap ctaband"><div style="display:grid;gap:10px"><h2>Have a problem in mind?</h2><p class="lead">A few sentences are enough. We reply within two working days.</p></div><a class="btn" href="contact.html">Describe your problem</a></div></section>
+</main>
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <div><strong style="color:var(--ink)">Hybrid Control Consulting</strong><br>Independent research consulting startup<br>Tartu, Estonia and Thiruvananthapuram, India</div>
+    <nav class="fnav" aria-label="Footer"><a href="index.html">Home</a><a href="services.html">Services</a><a href="healthcare.html">Healthcare</a><a href="industry.html">Industry</a><a href="robotics.html">Robotics</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <div>hybrid.control.con@gmail.com</div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

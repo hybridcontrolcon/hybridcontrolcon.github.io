@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Robotics | Hybrid Control Consulting</title>
+<meta name="description" content="Coordination, control and reinforcement learning for robots, drones and autonomous systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 20 L8 20 L8 6 L14 6 L14 16 L24 16" fill="none" stroke="#ff4f00" stroke-width="3" stroke-linejoin="round"/></svg>Hybrid Control Consulting</a>
+    <nav aria-label="Main"><a href="index.html">Home</a><a href="services.html">Services</a><a href="healthcare.html">Healthcare</a><a href="industry.html">Industry</a><a href="robotics.html" aria-current="page">Robotics</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <button class="btn ghost sm" id="th" type="button">Dark mode</button><a class="btn" href="contact.html">Send a problem</a>
+  </div>
+</header>
+<main>
+<section class="band pagehead"><div class="wrap"><h1>Robotics and autonomous systems</h1><p class="lead">Coordination, control and reinforcement learning for robot fleets, drones and autonomous vehicles, built on our published research in multi-agent systems.</p></div></section>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>How it works: one example, step by step</h2>
+    <p class="lead" style="margin-top:14px">A team of robots or drones must move into formation, but each unit only talks to its neighbours, and links sometimes drop. Here is how we make the group work as one.</p>
+    <div class="hc">
+      <ol class="hsteps"><li><em>1</em><div><h3>Define the mission and the limits</h3><p>Target formation, speed and safety distances, and which units can communicate with which.</p></div></li><li><em>2</em><div><h3>Model the agents and their network</h3><p>Dynamics of each unit and the communication graph, including delays and lost links.</p></div></li><li><em>3</em><div><h3>Design a distributed controller</h3><p>Each unit acts only on what its neighbours report; a few leader units know the target and the rest follow.</p></div></li><li><em>4</em><div><h3>Add learning where models fall short</h3><p>Reinforcement learning tunes behaviour from experience, including when the operating mode is switched from outside.</p></div></li><li><em>5</em><div><h3>Test and hand over</h3><p>Simulation with delays and link losses, then code and documentation for your platform.</p></div></li></ol>
+      <figure class="hfig">
+        <svg id="rbfig" viewBox="0 0 480 300" role="img" aria-label="Chart of six robots distance from their target formation over 30 seconds: all distances shrink to zero, pause briefly during a communication loss, then continue converging"></svg>
+        <figcaption>Illustrative simulation of six agents. Each line is one agent’s distance from its place in the formation. The shaded band is a temporary communication loss; the group recovers and converges.</figcaption>
+      </figure>
+    </div>
+    <h2 style="margin-top:48px">Where else we help in this sector</h2>
+    <div class="huses"><div><h3>Warehouse and logistics robots</h3><p>Fleets that share space and coordinate routes without a central bottleneck.</p></div><div><h3>Drones and inspection</h3><p>Formation flight and coverage for inspection, mapping and monitoring.</p></div><div><h3>Vehicle platooning</h3><p>Convoys that keep safe spacing despite communication delays.</p></div><div><h3>Agricultural robotics</h3><p>Teams of field robots dividing and covering work areas.</p></div><div><h3>Microgrids and sensor networks</h3><p>The same coordination mathematics keeps distributed energy and sensing systems in agreement.</p></div><div><h3>Human-centred robotics</h3><p>Learning-based controllers that adapt to how people use the robot, within safe limits.</p></div></div>
+  </div>
+</section>
+<section class="band dark"><div class="wrap ctaband"><div style="display:grid;gap:10px"><h2>Have a problem in mind?</h2><p class="lead">A few sentences are enough. We reply within two working days.</p></div><a class="btn" href="contact.html">Describe your problem</a></div></section>
+</main>
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <div><strong style="color:var(--ink)">Hybrid Control Consulting</strong><br>Independent research consulting startup<br>Tartu, Estonia and Thiruvananthapuram, India</div>
+    <nav class="fnav" aria-label="Footer"><a href="index.html">Home</a><a href="services.html">Services</a><a href="healthcare.html">Healthcare</a><a href="industry.html">Industry</a><a href="robotics.html">Robotics</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <div>hybrid.control.con@gmail.com</div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
