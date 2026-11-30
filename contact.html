@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contact | Hybrid Control Consulting</title>
+<meta name="description" content="Send Hybrid Control Consulting your problem. We reply within two working days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 20 L8 20 L8 6 L14 6 L14 16 L24 16" fill="none" stroke="#ff4f00" stroke-width="3" stroke-linejoin="round"/></svg>Hybrid Control Consulting</a>
+    <nav aria-label="Main"><a href="index.html">Home</a><a href="services.html">Services</a><a href="healthcare.html">Healthcare</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></nav>
+    <button class="btn ghost sm" id="th" type="button">Dark mode</button><a class="btn" href="contact.html">Send a problem</a>
+  </div>
+</header>
+<main>
+<section class="band pagehead"><div class="wrap"><h1>Contact</h1><p class="lead">Tell us about your problem. A few sentences are enough, and we reply within two working days.</p></div></section>
+<section class="band" id="brief" style="padding-top:24px">
+  <div class="wrap split">
+    <div style="display:grid;gap:14px;align-content:start">
+      <h2>Send us your problem</h2>
+      <p class="mute">A few sentences are enough. We reply within two working days.</p>
+      <p class="mute" style="margin-top:8px">Email us directly</p>
+      <p class="mailbig" id="mail">hybrid.control.con@gmail.com</p>
+      <p class="mute">We sign your NDA before you share details, and you own everything we deliver. Engagements can be arranged directly, through our university partners or through established expert platforms, whichever suits your organisation.</p>
+    </div>
+    <form id="f" novalidate style="position:relative">
+      <div class="row2">
+        <label for="nm">Your name<input id="nm" autocomplete="name"></label>
+        <label for="em">Work email<input id="em" type="email" autocomplete="email"></label>
+      </div>
+      <div class="row2">
+        <label for="org">Organisation<input id="org" autocomplete="organization"></label>
+        <label for="kind">Sector<select id="kind"><option>Private company</option><option>Government or public body</option><option>Semi-government</option><option>Start-up</option><option>University or R&amp;D lab</option></select></label>
+      </div>
+      <label for="area">Your sector or application<select id="area"></select></label>
+      <label for="msg">The problem, in your words<textarea id="msg" placeholder="e.g. Our reactor overshoots every time we change recipe and we lose a batch each week."></textarea></label>
+      <input id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div><button class="btn" type="submit">Send message</button></div>
+      <div id="out" hidden></div>
+    </form>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap split">
+    <h2>Common questions</h2>
+    <div>
+      <details open><summary>We're not sure our problem fits.</summary><p>That's what the free call is for. Problems described as tuning, scheduling, dosing, planning or coordination usually fit.</p></details>
+      <details><summary>Do you work with our existing software and equipment?</summary><p>Yes. We deliver in MATLAB, Simulink or Python and adapt the solution to your existing controllers and data.</p></details>
+      <details><summary>Can you help us win research funding?</summary><p>Yes. We have won Humboldt, ETAG and university funding and can contribute to Horizon Europe and national proposals as technical experts, including through our university affiliations.</p></details><details><summary>How are engagements contracted?</summary><p>Hybrid Control Consulting currently operates as an independent consulting initiative. Depending on your needs, we work with you directly, through a university contract-research agreement, or through an expert platform that handles contracts and payments.</p></details>
+      <details><summary>Which industries do you cover?</summary><p>Any industry, public body or research organisation whose systems must be modelled, optimised or controlled. Our published work includes chemical processes, public health and multi-agent systems, and the same methods transfer to energy, manufacturing, transport, water, agriculture, finance, logistics and beyond.</p></details><details><summary>Can you show examples of past work?</summary><p>Yes. The projects above come from our funded research and publications, and the track record section links to the papers. We can share more on a call.</p></details><details><summary>Where do you work?</summary><p>From Tartu, Estonia and Thiruvananthapuram, India, remotely with clients anywhere, with on-site visits when a project needs them.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <div><strong style="color:var(--ink)">Hybrid Control Consulting</strong><br>Independent research consulting initiative<br>Tartu, Estonia and Thiruvananthapuram, India</div>
+    <nav class="fnav" aria-label="Footer"><a href="index.html">Home</a><a href="services.html">Services</a><a href="healthcare.html">Healthcare</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <div>hybrid.control.con@gmail.com</div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

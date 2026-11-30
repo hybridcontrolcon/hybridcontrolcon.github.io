@@ -3,199 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Hybrid Control Consulting: an independent research consulting initiative offering control, optimisation and machine learning solutions for healthcare and every other industry, public bodies, start-ups and R&D teams.">
 <title>Hybrid Control Consulting</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Hybrid Control Consulting: an independent research consulting initiative offering control, optimisation and machine learning solutions for every industry.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE work: consultancy site for managers, officials and founders, plain language
-   IDEA a short explainer film: a problem arrives, gets modelled, gets solved, gets deployed
-   PICTURE animated six-chapter video player (SVG scenes) with chapter list beside it
-   COLOUR aluminium ground, black ink, orange for "solved"; dark bands for proof sections
-   TYPE Geist 600 display + Geist text
-   LAYOUT laptop: title row, then video 2/3 + chapters 1/3; phone: title, video, caption, chips */
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f6f6f7,#1c1d20);--ink:light-dark(#0c0c0d,#ececee);--mute:light-dark(#55585e,#a3a6ad);--rule:light-dark(#c9cbcf,#2e3035);--or:#ff4f00;--orsoft:light-dark(#ffe1d2,#3a1d10);--dark:light-dark(#0c0c0d,#0a0a0b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-a{color:inherit}
-h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
-h1{font-size:clamp(34px,5vw,56px);max-width:18ch}
-h2{font-size:clamp(28px,3.4vw,40px);max-width:24ch}
-h3{font-size:19px;line-height:1.25}
-p{margin:0}
-.lead{font-size:18px;color:var(--mute);max-width:60ch}
-.mute{color:var(--mute)}
-.note{font-size:13px;color:var(--mute)}
-header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:12px max(5vw,16px,env(safe-area-inset-right,0px)) 12px max(5vw,16px,env(safe-area-inset-left,0px))}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
-.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;margin-right:auto}
-.nav nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
-.nav nav a{text-decoration:none;color:var(--mute)}
-.nav nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:6px;background:var(--or);color:#fff;text-decoration:none;border:0;font:600 16px Geist,system-ui,sans-serif;cursor:pointer}
-.btn:hover{background:#e04400}
-.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:var(--bg)}
-.herotop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
-.side{display:grid;gap:18px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.player{margin-top:28px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;align-items:stretch}
-.screen{background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow:hidden;display:grid;grid-template-rows:auto auto auto}
-.stage{position:relative;aspect-ratio:16/9;background:light-dark(#fff,#101113)}
-.stage svg{position:absolute;inset:0;width:100%;height:100%}
-.scene{opacity:0;transition:opacity .5s}
-.scene.on{opacity:1}
-.draw{stroke-dasharray:1;stroke-dashoffset:1}
-.on .draw{animation:dr 2.4s ease-out forwards}
-.on .pop{animation:pop .6s ease-out backwards}
-.on .spin{animation:spin 4s linear infinite;transform-box:fill-box;transform-origin:center}
-.on .pulse{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.on .fadeout{animation:fo 1s 2.6s forwards}
-.paused *{animation-play-state:paused!important}
-@keyframes dr{to{stroke-dashoffset:0}}
-@keyframes pop{from{opacity:0;transform:translateY(14px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{transform:scale(1.35);opacity:.5}}
-@keyframes fo{to{opacity:.15}}
-.caption{padding:14px 18px;font-size:18px;line-height:1.4;min-height:4.6em;border-top:1px solid var(--rule)}
-.caption b{display:block;font-size:14px;color:var(--or);margin-bottom:2px}
-.bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--rule)}
-.play{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;flex:none}
-.track{flex:1;display:grid;grid-auto-flow:column;gap:4px}
-.track span{height:5px;border-radius:3px;background:var(--rule);overflow:hidden}
-.track i{display:block;height:100%;width:0;background:var(--or)}
-.time{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
-.chapters{display:grid;gap:0;background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow:hidden;align-content:stretch}
-.chapters button{all:unset;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:14px 16px;border-bottom:1px solid var(--rule);align-items:start}
-.chapters button:last-child{border-bottom:0}
-.chapters button:hover{background:color-mix(in srgb,var(--or) 6%,transparent)}
-.chapters button.on{background:var(--orsoft)}
-.chapters em{font-style:normal;width:26px;height:26px;border-radius:50%;border:2px solid var(--or);display:grid;place-items:center;font-size:13px;font-weight:700}
-.chapters .on em{background:var(--or);color:#fff}
-.chapters strong{display:block;font-size:16px}
-.chapters small{font-size:14px;color:var(--mute)}
-.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
-.app{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px;display:grid;gap:10px;align-content:start}
-.app svg{width:44px;height:44px}
-.app .q{font-size:15px;color:var(--mute)}
-.app .g{font-size:15px;border-top:1px solid var(--rule);padding-top:10px}
-.app .g b{color:var(--or)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,64px);align-items:start}
-.outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
-.outcomes div{background:var(--card);padding:22px;display:grid;gap:6px}
-.dark{background:var(--dark);color:#ececee}
-.dark .mute,.dark .lead,.dark .note{color:#a3a6ad}
-.dcard{background:#1c1d20;border:1px solid #2e3035;border-radius:10px;padding:22px;display:grid;gap:10px;align-content:start}
-.funds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
-.funds .who{font-size:14px;color:#ff8a52;font-weight:600}
-.funds p{font-size:15px;color:#b8bbc1}
-.fund{margin-top:32px;display:grid;gap:0;border-top:1px solid #2e3035}
-.frow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid #2e3035}
-.frow span{display:block;font-size:15px;color:#a3a6ad}
-.ftrack{height:22px;background:#1c1d20;border-radius:4px;overflow:hidden}
-.ftrack i{display:block;height:100%;background:#ff4f00;min-width:6px;border-radius:4px}
-.fval{font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.02em;white-space:nowrap;text-align:right;min-width:5.5em}
-@media(max-width:640px){.frow{grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}.frow>div:first-child{grid-column:1/-1}.fval{min-width:0}}
-.proof{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:24px}
-.pubs{list-style:none;margin:0;padding:0}
-.pubs li{padding:12px 0;border-bottom:1px solid #2e3035;display:grid;gap:2px}
-.pubs li:last-child{border-bottom:0}
-.pubs span{font-size:14px;color:#a3a6ad}
-.links{display:grid;gap:10px}
-.links a{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 16px;border:1px solid #2e3035;border-radius:8px;text-decoration:none;background:#141517}
-.links a:hover{border-color:#ff4f00}
-.links small{display:block;color:#a3a6ad;font-size:13px;overflow-wrap:anywhere}
-.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
-.ph{display:flex;gap:14px;align-items:center}
-.av{width:52px;height:52px;border-radius:50%;background:var(--orsoft);color:var(--or);display:grid;place-items:center;font-weight:700;font-size:19px;flex:none}
-.person{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:22px;display:grid;gap:12px;align-content:start}
-.person p{font-size:15px;color:var(--mute)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
-.steps div{border-top:3px solid var(--or);padding-top:12px;display:grid;gap:6px}
-.steps p{font-size:15px;color:var(--mute)}
-form{display:grid;gap:16px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:24px}
-.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-label{display:grid;gap:6px;font-size:14px;font-weight:600}
-input,select,textarea{font:16px Geist,system-ui,sans-serif;padding:11px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
-textarea{min-height:130px;resize:vertical}
-.done{border:1px solid var(--or);background:var(--orsoft);border-radius:8px;padding:14px;font-size:15px}
-.done code{overflow-wrap:anywhere}
-.mailbig{font-size:clamp(18px,2.2vw,22px);font-weight:600;overflow-wrap:anywhere}
-details{border-bottom:1px solid var(--rule);padding:14px 0}
-summary{cursor:pointer;font-weight:600;font-size:17px}
-details p{margin-top:8px;color:var(--mute);max-width:70ch}
-footer{border-top:1px solid var(--rule)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;font-size:14px;color:var(--mute)}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
-.shot{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden;display:grid;align-content:start}
-.shot svg{display:block;width:100%;height:auto}
-.shot svg text{font:13px Geist,system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--card);stroke-width:4px}
-.shot figcaption{padding:14px 18px 16px;border-top:1px solid var(--rule);display:grid;gap:4px}
-.shot figcaption b{font-size:17px;font-weight:600}
-.shot figcaption span{font-size:14px;color:var(--mute)}
-.shot figcaption b i{font-style:normal;font-size:12px;font-weight:600;color:#fff;background:var(--or);border-radius:99px;padding:2px 9px;margin-left:8px;vertical-align:middle}
-.fit{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;margin-top:24px;padding:20px 24px;border:1px solid var(--or);background:var(--orsoft);border-radius:10px}
-.fit p{color:var(--mute);margin-top:4px}
-.flow{stroke-dasharray:8 6;animation:dash .7s linear infinite}
-.pk{animation:pick 9s linear infinite}.pb{animation-delay:-6s}.pc{animation-delay:-3s}
-.liq{animation:liq 9s linear infinite}
-.bub{animation:rise 2.6s ease-in infinite}
-.gdraw{stroke-dasharray:1;stroke-dashoffset:0;animation:drw 7s ease-in-out infinite}
-@keyframes dash{to{stroke-dashoffset:-14}}
-@keyframes pick{0%{opacity:1}30%{opacity:1}34%{opacity:0}96%{opacity:0}100%{opacity:1}}
-@keyframes liq{0%{fill:#ff4f00}30%{fill:#ff4f00}34%{fill:#ffb08a}63%{fill:#ffb08a}67%{fill:#8d9097}96%{fill:#8d9097}100%{fill:#ff4f00}}
-@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:.8}100%{transform:translateY(-70px);opacity:0}}
-@keyframes drw{0%{stroke-dashoffset:1}45%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
-@media(max-width:760px){.gallery{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.flow,.pk,.liq,.bub,.gdraw{animation:none!important}.gdraw{stroke-dasharray:none}.pb,.pc{display:none}}
-.btn.sm{min-height:40px;padding:0 14px;font-size:15px}.plotbox{margin-top:24px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 16px 8px}.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px 24px;align-items:end;margin-bottom:14px}input[type=range]{padding:0;border:0;background:none;accent-color:var(--or);min-height:32px}input[type=checkbox]{width:auto;accent-color:var(--or);flex:none;margin:0}label.chk{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px}.key{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin-bottom:6px}.key i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}#sim{display:block;width:100%;height:auto}#sim text{font:13px Geist,system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--card);stroke-width:4px}.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));border-top:1px solid var(--rule);margin-top:8px}.readout div{padding:12px 4px}.readout b{display:block;font-size:19px;font-weight:600;letter-spacing:-.01em}.readout span{font-size:14px;color:var(--mute)}.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:24px;display:grid;gap:14px;align-content:start}.sigs{display:grid;gap:10px}.res{border:1px solid var(--or);background:var(--orsoft);border-radius:8px;padding:14px;font-size:15px}.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.fbtn{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #2e3035;background:#141517;color:#ececee;font:500 15px Geist,system-ui,sans-serif;cursor:pointer}.fbtn:hover{border-color:#ff4f00}.fbtn[aria-pressed=true]{background:#ff4f00;border-color:#ff4f00;color:#fff}.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}.case{background:#1c1d20;border:1px solid #2e3035;border-radius:10px;padding:22px;display:grid;gap:10px;align-content:start}.case p{color:#b8bbc1;font-size:15px}.case p b{color:#ececee;font-weight:600}.case .ch{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}.sect{font-size:14px;color:#ff8a52;font-weight:600}.bd{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:#ff4f00;color:#fff}.bd:empty{display:none}.case .src{font-size:13px;color:#a3a6ad;border-top:1px solid #2e3035;padding-top:8px}.also{display:grid;gap:6px}.also>span{font-size:13px;color:#a3a6ad}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid #2e3035;color:#b8bbc1}@media(max-width:1000px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.cases{grid-template-columns:minmax(0,1fr)}}.hc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:32px}
-.hsteps{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--rule)}
-.hsteps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
-.hsteps em{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
-.hsteps p{font-size:15px;color:var(--mute)}
-.hfig{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden;position:sticky;top:80px}
-.hfig svg{display:block;width:100%;height:auto}
-.hfig svg text{font:13px Geist,system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--card);stroke-width:4px}
-.hfig figcaption{padding:14px 18px 16px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
-.huses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
-.huses div{border-top:3px solid var(--or);padding-top:12px;display:grid;gap:6px}
-.huses p{font-size:15px;color:var(--mute)}
-@media(max-width:900px){.hc{grid-template-columns:minmax(0,1fr)}.hfig{position:static}.huses{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.huses{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:1000px){.apps,.funds{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.herotop,.split,.proof{grid-template-columns:minmax(0,1fr)}.player{grid-template-columns:minmax(0,1fr)}.chapters{grid-template-columns:repeat(3,minmax(0,1fr))}.chapters button{border-right:1px solid var(--rule)}.chapters small{display:none}}
-@media(max-width:640px){.apps,.funds,.people,.row2,.outcomes,.steps{grid-template-columns:minmax(0,1fr)}.nav nav{display:none}.chapters button{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:10px 6px}.chapters strong{font-size:13px}.caption{font-size:16px}}
-@media(prefers-reduced-motion:reduce){.on .draw{animation:none;stroke-dashoffset:0}.on .pop,.on .spin,.on .pulse,.on .fadeout{animation:none}}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#top">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 20 L8 20 L8 6 L14 6 L14 16 L24 16" fill="none" stroke="#ff4f00" stroke-width="3" stroke-linejoin="round"/></svg>
-      Hybrid Control Consulting
-    </a>
-    <nav><a href="#apps">Applications</a><a href="#ml">AI and ML</a><a href="#health">Healthcare</a><a href="#work">Our work</a><a href="#demo">Try it</a><a href="#cases">Projects</a><a href="#proof">Track record</a><a href="#team">Founders</a></nav>
-    <button class="btn ghost sm" id="th" type="button">Dark mode</button><a class="btn" href="#brief">Send a problem</a>
+    <a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 20 L8 20 L8 6 L14 6 L14 16 L24 16" fill="none" stroke="#ff4f00" stroke-width="3" stroke-linejoin="round"/></svg>Hybrid Control Consulting</a>
+    <nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="services.html">Services</a><a href="healthcare.html">Healthcare</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <button class="btn ghost sm" id="th" type="button">Dark mode</button><a class="btn" href="contact.html">Send a problem</a>
   </div>
 </header>
-
+<main>
 <section class="band" id="top" style="padding-bottom:32px">
   <div class="wrap">
     <div class="herotop">
       <h1>When your system keeps changing, we keep it working.</h1>
       <div class="side">
         <p class="lead">We help industry, public bodies, start-ups and R&amp;D teams improve systems that are unstable, hard to predict or expensive to run. You bring the problem; we bring research-based control, optimisation and machine learning methods, and hand back a solution your team can use.</p>
-        <div class="ctas"><a class="btn" href="#brief">Describe your problem</a><a class="btn ghost" href="#apps">See where we help</a></div>
+        <div class="ctas"><a class="btn" href="contact.html">Describe your problem</a><a class="btn ghost" href="services.html">See where we help</a></div>
       </div>
     </div>
 
@@ -267,66 +96,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
     </div>
   </div>
 </section>
-
-<section class="band" id="apps" style="padding-top:40px">
-  <div class="wrap">
-    <h2>Where we help</h2>
-    <p class="lead" style="margin-top:14px">We work across all industries and the public sector. The examples below show typical situations; you don't need to know the theory, only the problem you want solved.</p>
-    <div class="apps" id="appgrid"></div>
-    <div class="fit"><div><h3>Your sector is not listed?</h3><p>These are examples, not a complete list. Tell us about your system and we will tell you honestly whether we can help.</p></div><a class="btn" href="#brief">Describe your problem</a></div>
-  </div>
-</section>
-
-<section class="band" id="ml" style="padding-top:0">
-  <div class="wrap split">
-    <div style="display:grid;gap:14px;align-content:start">
-      <h2>Machine learning and reinforcement learning solutions</h2>
-      <p class="mute">Data-driven methods are powerful, but on their own they can behave unpredictably near limits. We combine machine learning with control theory, so the solution learns from your data and still respects your operating and safety constraints.</p>
-      <p class="mute">Delivered in Python or MATLAB with standard frameworks, ready for your team to run and maintain.</p>
-    </div>
-    <div class="outcomes">
-      <div><h3>Data-driven models</h3><p class="mute">Neural-network and hybrid physics-plus-data models built from your operating data, for systems too complex to model from first principles.</p></div>
-      <div><h3>Reinforcement learning control</h3><p class="mute">Agents that learn control policies from interaction, including for systems whose operating mode changes without warning.</p></div>
-      <div><h3>Learning-enhanced predictive control</h3><p class="mute">Predictive controllers that improve their models from data while keeping inputs and states within limits.</p></div>
-      <div><h3>Forecasting and decision support</h3><p class="mute">Forecasts of demand, process behaviour or disease spread, linked directly to the decisions they should inform.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="health" style="padding-top:0">
-  <div class="wrap">
-    <h2>How it works in healthcare</h2>
-    <p class="lead" style="margin-top:14px">Healthcare is full of systems that change over time: patients, hospitals and epidemics. Here is one example from our research, step by step: planning insulin doses for people with type 1 diabetes.</p>
-    <div class="hc">
-      <ol class="hsteps">
-        <li><em>1</em><div><h3>Start from the data</h3><p>Glucose readings, meal times and current dosing, from monitors, records or clinical studies.</p></div></li>
-        <li><em>2</em><div><h3>Build a patient model</h3><p>An established glucose-insulin model, extended to capture how meals are absorbed, and fitted to the data.</p></div></li>
-        <li><em>3</em><div><h3>Optimise the dosing schedule</h3><p>Optimal control theory works out when and how much to dose, treating each dose as a short pulse rather than a continuous flow.</p></div></li>
-        <li><em>4</em><div><h3>Check it stays in the safe range</h3><p>Every schedule is tested in simulation to keep glucose inside the commonly used 70 to 180 mg/dL target range, across many meal scenarios.</p></div></li>
-        <li><em>5</em><div><h3>Support the clinical decision</h3><p>The result is a decision-support tool for clinicians and med-tech developers, ready for clinical validation and regulatory review.</p></div></li>
-      </ol>
-      <figure class="hfig">
-        <svg id="hcfig" viewBox="0 0 480 300" role="img" aria-label="Chart of blood glucose over one day: without an optimised schedule it rises above the 180 mg/dL target after meals; with optimised insulin pulses it stays inside the 70 to 180 range"></svg>
-        <figcaption>Illustrative simulation over one day. Grey: glucose with an unadjusted schedule. Orange: glucose with optimised insulin pulses (bars), kept within the target range.</figcaption>
-      </figure>
-    </div>
-    <div class="huses">
-      <div><h3>Hospitals</h3><p>Forecast bed and intensive-care demand and plan staff and capacity ahead of peaks.</p></div>
-      <div><h3>Public health agencies</h3><p>Time vaccination campaigns and allocate scarce treatment under a fixed budget.</p></div>
-      <div><h3>Med-tech developers</h3><p>Control algorithms for infusion pumps, closed-loop insulin systems and other dosing devices.</p></div>
-      <div><h3>Pharma and clinical research</h3><p>Dosing schedules and treatment strategies explored in simulation before costly trials.</p></div>
-      <div><h3>Health insurers and planners</h3><p>Scenario models that show the long-term effect of prevention and treatment policies.</p></div>
-      <div><h3>Digital health start-ups</h3><p>Machine learning models that learn from patient data while staying within safe limits.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="work" style="padding-top:0"><div class="wrap"><h2>Examples of our work</h2><p class="lead" style="margin-top:14px">A selection of problems we have solved, from industry to public health. The same methods carry over to almost any sector where a system has to be modelled, optimised or controlled.</p><div class="gallery"><figure class="shot"><svg viewBox='0 0 480 290' role='img' aria-label='Animated diagram of a reactor fed by three feeds in turn, with temperature held inside a safe band'><g fill='none' stroke-width='3' stroke-linecap='round'><path d='M90,55 H150 V125 H210' stroke='var(--rule)'/><path d='M90,125 H210' stroke='var(--rule)'/><path d='M90,195 H150 V125 H210' stroke='var(--rule)'/><g class='pk pa'><path class='flow' d='M90,55 H150 V125 H210' stroke='#ff4f00'/></g><g class='pk pb'><path class='flow' d='M90,125 H210' stroke='#ff4f00'/></g><g class='pk pc'><path class='flow' d='M90,195 H150 V125 H210' stroke='#ff4f00'/></g><path d='M328,200 H345' stroke='var(--mute)'/></g><g fill='var(--card)' stroke='var(--ink)' stroke-width='2'><rect x='20' y='30' width='70' height='50' rx='6'/><rect x='20' y='100' width='70' height='50' rx='6'/><rect x='20' y='170' width='70' height='50' rx='6'/></g><g text-anchor='middle'><text x='55' y='60'>Feed A</text><text x='55' y='130'>Feed B</text><text x='55' y='200'>Feed C</text></g><rect x='204' y='56' width='132' height='180' rx='16' fill='none' stroke='var(--mute)' stroke-dasharray='4 4'/><rect x='212' y='64' width='116' height='164' rx='12' fill='var(--card)' stroke='var(--ink)' stroke-width='2'/><rect class='liq' x='214' y='118' width='112' height='108' rx='10' fill='#ff4f00' fill-opacity='.4'/><line x1='270' y1='70' x2='270' y2='190' stroke='var(--ink)' stroke-width='3'/><line x1='248' y1='190' x2='292' y2='190' stroke='var(--ink)' stroke-width='4' stroke-linecap='round'/><circle class='bub' cx='240' cy='215' r='3' fill='var(--card)' stroke='var(--ink)'/><circle class='bub' style='animation-delay:-.9s' cx='300' cy='210' r='3' fill='var(--card)' stroke='var(--ink)'/><circle class='bub' style='animation-delay:-1.7s' cx='272' cy='220' r='3' fill='var(--card)' stroke='var(--ink)'/><text x='270' y='47' text-anchor='middle'>Coolant jacket</text><text x='270' y='256' text-anchor='middle'>Chemical reactor</text><text x='350' y='205'>Product</text><text class='pk pa' x='20' y='280' style='fill:#ff4f00;font-weight:600'>Now feeding: A</text><text class='pk pb' x='20' y='280' style='fill:#ff4f00;font-weight:600'>Now feeding: B</text><text class='pk pc' x='20' y='280' style='fill:#ff4f00;font-weight:600'>Now feeding: C</text><rect x='352' y='40' width='118' height='110' rx='8' fill='var(--card)' stroke='var(--rule)'/><text x='361' y='60'>Temperature</text><rect x='360' y='72' width='102' height='44' fill='var(--orsoft)'/><line x1='394' x2='394' y1='72' y2='116' stroke='var(--mute)' stroke-dasharray='3 3'/><line x1='428' x2='428' y1='72' y2='116' stroke='var(--mute)' stroke-dasharray='3 3'/><polyline points='360,94 368,84 374,102 382,95 392,94 396,82 402,104 410,92 418,94 426,94 430,84 436,101 444,95 462,94' fill='none' stroke='#ff4f00' stroke-width='2.5' stroke-linejoin='round'/><text x='361' y='138'>stays in band</text></svg><figcaption><b>Process changeovers<i>animated</i></b><span>A reactor that changes feed and recipe, with temperature held inside its safe band at every switch.</span></figcaption></figure><figure class="shot"><svg viewBox='0 0 480 290' role='img' aria-label='Chart of infections with and without a switched vaccination policy'><line x1='40' x2='462' y1='230' y2='230' stroke='var(--mute)' stroke-width='1.5'/><line x1='40' x2='40' y1='24' y2='230' stroke='var(--mute)'/><line x1='40' x2='462' y1='110' y2='110' stroke='var(--mute)' stroke-dasharray='3 4'/><text x='46' y='102'>Hospital capacity</text><text x='46' y='20'>Infected people</text><text x='462' y='250' text-anchor='end'>time →</text><path class='gdraw' pathLength='1' d='M40,230 C120,225 150,60 210,45 C270,35 320,150 460,215' fill='none' stroke='var(--mute)' stroke-width='3'/><path class='gdraw' pathLength='1' d='M40,230 C120,226 170,150 230,135 C300,125 360,190 460,222' fill='none' stroke='#ff4f00' stroke-width='4'/><g fill='#ff4f00'><path d='M120,236 l-6,10 h12z'/><path d='M190,236 l-6,10 h12z'/><path d='M260,236 l-6,10 h12z'/><path d='M330,236 l-6,10 h12z'/></g><text x='40' y='272'>▲ vaccination pulses, timed by the controller</text><text x='462' y='36' text-anchor='end' style='fill:#ff4f00;font-weight:600'>Switched policy</text><text x='462' y='54' text-anchor='end'>No intervention</text></svg><figcaption><b>Epidemic policy</b><span>Timed vaccination pulses and policy switches keep infections under hospital capacity.</span></figcaption></figure><figure class="shot"><svg id='ma' viewBox='0 0 480 290' role='img' aria-label='Animated diagram of seven agents that start scattered and reach a hexagon formation by talking only to neighbours'><circle cx='240' cy='135' r='82' fill='none' stroke='var(--rule)' stroke-dasharray='4 4'/><g id='ma-l'></g><g id='ma-a'></g><text x='240' y='268' text-anchor='middle'>Only the orange leader knows the target formation</text></svg><figcaption><b>Fleets of robots and drones<i>animated</i></b><span>Agents talk only to neighbours, yet the whole group reaches the target formation.</span></figcaption></figure><figure class="shot"><svg viewBox='0 0 480 290' role='img' aria-label='Concept figure of a safe tube around a planned path that keeps disturbed paths inside limits across sudden switches'><line x1='40' x2='462' y1='22' y2='22' stroke='var(--mute)' stroke-dasharray='5 4'/><line x1='40' x2='462' y1='214' y2='214' stroke='var(--mute)' stroke-dasharray='5 4'/><text x='462' y='16' text-anchor='end'>Safety limit</text><text x='462' y='232' text-anchor='end'>Safety limit</text><path d='M40,36 C160,38 260,134 440,146 L440,174 C260,186 160,102 40,104 Z' fill='var(--orsoft)'/><line x1='150' x2='150' y1='22' y2='214' stroke='var(--rule)' stroke-dasharray='3 3'/><line x1='270' x2='270' y1='22' y2='214' stroke='var(--rule)' stroke-dasharray='3 3'/><line x1='360' x2='360' y1='22' y2='214' stroke='var(--rule)' stroke-dasharray='3 3'/><text x='154' y='207'>switch</text><text x='274' y='207'>switch</text><text x='364' y='207'>switch</text><path class='gdraw' pathLength='1' d='M40,85 C100,60 140,95 190,88 S280,125 330,140 S410,165 440,158' fill='none' stroke='var(--mute)' stroke-width='1.5'/><path class='gdraw' pathLength='1' d='M40,60 C90,85 150,70 200,95 S290,150 340,150 S410,152 440,162' fill='none' stroke='var(--mute)' stroke-width='1.5'/><path class='gdraw' pathLength='1' d='M40,95 C100,100 150,78 210,100 S290,128 340,160 S410,168 440,166' fill='none' stroke='var(--mute)' stroke-width='1.5'/><path class='gdraw' pathLength='1' d='M40,70 C160,70 260,160 440,160' fill='none' stroke='#ff4f00' stroke-width='4'/><rect x='430' y='140' width='30' height='40' rx='6' fill='none' stroke='var(--ink)' stroke-width='2'/><text x='462' y='198' text-anchor='end'>Target</text><text x='46' y='252'>Orange: planned path. Grey: paths hit by disturbances.</text><text x='46' y='270'>Shaded band: every path stays inside the limits.</text></svg><figcaption><b>Guaranteed safe operation</b><span>The controller is designed and verified so the system stays within its safety limits, even with disturbances and sudden switches.</span></figcaption></figure></div><div class="fit"><div><h3>Working in a different industry?</h3><p>If your system changes over time, reacts with delay or must stay within limits, we can probably help, whatever your sector.</p></div><a class="btn" href="#brief">Describe your problem</a></div></div></section>
-
-<section class='band' id='demo' style='padding-top:0'><div class='wrap'><h2>Try it: a plant that keeps changing</h2><p class='lead' style='margin-top:14px'>An illustration, not your plant. It switches between three modes at random and is shaken by disturbances, while the controller is limited in how hard it can act. Move the sliders and watch what happens.</p><div class='plotbox'><div class='ctrl'><label for='dist'>How hard it is shaken: <b id='dv'>0.15</b><input id='dist' type='range' min='0' max='0.5' step='0.05' value='0.15'></label><label for='per'>It switches every: <b id='pv'>15 steps</b><input id='per' type='range' min='5' max='40' step='1' value='15'></label><label class='chk' for='late'><input id='late' type='checkbox'>The controller hears about each switch one step late</label><div><button class='btn sm' id='again' type='button'>New random run</button></div></div><div class='key'><span><i style='background:var(--mute)'></i>Without control</span><span><i style='background:#ff4f00'></i>With our controller</span><span><i style='background:var(--mute);height:1px'></i>Safety limit</span></div><svg id='sim' viewBox='0 0 700 300' role='img' aria-label='Plot of a switching system without control, which leaves its safety limits, and with a controller, which stays inside them'></svg><div class='readout'><div><b id='ro1'></b><span>Without control</span></div><div><b id='ro2'></b><span>With our controller</span></div><div><b id='ro3'></b><span>The plant did this</span></div></div></div><div class='split' style='margin-top:48px'><div style='display:grid;gap:14px;align-content:start'><h2>Is this a problem we can solve?</h2><p class='mute'>Tick everything that sounds like your situation. We will suggest a sensible first step.</p></div><div class='card'><div class='sigs'><label class='chk'><input class='sig' type='checkbox'>It behaves differently in different modes, recipes or seasons</label><label class='chk'><input class='sig' type='checkbox'>Measurements or actions arrive late</label><label class='chk'><input class='sig' type='checkbox'>There are hard limits we must never cross</label><label class='chk'><input class='sig' type='checkbox'>Many machines, units or people have to coordinate</label><label class='chk'><input class='sig' type='checkbox'>Decisions come in lumps: doses, pulses, shutdowns</label><label class='chk'><input class='sig' type='checkbox'>Trial-and-error tuning has stopped working</label></div><div class='res' id='fitres' aria-live='polite'></div><div><a class='btn sm' id='fitadd' href='#brief' hidden>Add this to my message</a></div></div></div></div></section>
-
-<section class='band dark' id='cases'><div class='wrap'><h2>Projects, and the sectors they serve</h2><p class='lead' style='margin-top:14px'>These come from our funded research and published papers. Filter by sector to see what we have done there directly, and which methods carry over. The filters show common sectors; our methods are not limited to them.</p><div class='filters' id='filters' role='group' aria-label='Filter projects by sector'><button class='fbtn' type='button' data-f='all' aria-pressed='true'>All sectors</button><button class='fbtn' type='button' data-f='chem' aria-pressed='false'>Chemical and process</button><button class='fbtn' type='button' data-f='energy' aria-pressed='false'>Energy and power</button><button class='fbtn' type='button' data-f='mfg' aria-pressed='false'>Manufacturing and robotics</button><button class='fbtn' type='button' data-f='trans' aria-pressed='false'>Transport and aerospace</button><button class='fbtn' type='button' data-f='health' aria-pressed='false'>Healthcare and public health</button><button class='fbtn' type='button' data-f='water' aria-pressed='false'>Water and environment</button><button class='fbtn' type='button' data-f='food' aria-pressed='false'>Agriculture and food</button></div><p class='note' style='margin-top:12px'><span id='ccount' aria-live='polite'></span>. Orange tag: a sector we have researched directly. Otherwise the tag shows the method carries over.</p><div class='cases'><article class='case' data-d='chem' data-a='water food'><div class='ch'><span class='sect'></span><span class='bd'></span></div><h3>A reactor that changes recipe without overshooting</h3><p><b>The challenge.</b> A chemical reactor moves between operating modes, and a controller tuned for one mode overshoots in the next.</p><p><b>What we did.</b> Designed a predictive controller that respects temperature and flow limits in every mode, and tested it in simulation over many switching sequences.</p><p><b>What you get.</b> A controller design with written guarantees, plus working code.</p><p class='src'>Conference paper, under review</p><div class='also'><span>Also applies to</span><div class='chips'></div></div></article><article class='case' data-d='chem' data-a='water food'><div class='ch'><span class='sect'></span><span class='bd'></span></div><h3>Several reactors sharing one plant</h3><p><b>The challenge.</b> Linked reactors share feeds and limits, so fixing one can upset the others.</p><p><b>What we did.</b> We lead a funded project on predictive control for multi-reactor plants.</p><p><b>What you get.</b> A coordinated control design checked on a model of your plant.</p><p class='src'>Funded project, Estonian Research Council</p><div class='also'><span>Also applies to</span><div class='chips'></div></div></article><article class='case' data-d='health' data-a='mfg food water'><div class='ch'><span class='sect'></span><span class='bd'></span></div><h3>Epidemic control: steady effort or timed pulses?</h3><p><b>The challenge.</b> Health agencies must choose between a constant effort and short, intense campaigns.</p><p><b>What we did.</b> Compared pulse and constant strategies on an infectious-disease model.</p><p><b>What you get.</b> A clear comparison of strategies before any money is spent. The same pulse-versus-continuous question arises in maintenance scheduling, crop treatment and water dosing.</p><p class='src'>Communications in Nonlinear Science and Numerical Simulation, 2025</p><div class='also'><span>Also applies to</span><div class='chips'></div></div></article><article class='case' data-d='health' data-a='mfg energy'><div class='ch'><span class='sect'></span><span class='bd'></span></div><h3>When treatment or vaccine runs out</h3><p><b>The challenge.</b> Supply is limited, so every dose has to be timed and placed carefully.</p><p><b>What we did.</b> Built optimal-control models for treatment and vaccination under shortages and budget limits.</p><p><b>What you get.</b> A schedule that makes the most of limited supply. The same mathematics plans maintenance and spare parts.</p><p class='src'>Nonlinear Analysis: Modelling and Control, 2024; Alexandria Engineering Journal, 2023</p><div class='also'><span>Also applies to</span><div class='chips'></div></div></article><article class='case' data-d='health' data-a='water food'><div class='ch'><span class='sect'></span><span class='bd'></span></div><h3>Insulin dosing that keeps glucose in range</h3><p><b>The challenge.</b> People with type 1 diabetes need insulin timed around meals, and both too much and too little are harmful.</p><p><b>What we did.</b> Extended a glucose-insulin model with meal absorption and computed optimal pulse-dosing schedules.</p><p><b>What you get.</b> A dosing strategy tested in simulation, as a basis for clinical decision support. The same pulse-dosing mathematics applies to chemical dosing in water treatment and agriculture.</p><p class='src'>Journal paper, under review</p><div class='also'><span>Also applies to</span><div class='chips'></div></div></article><article class='case' data-d='trans' data-a='energy mfg'><div class='ch'><span class='sect'></span><span class='bd'></span></div><h3>Robot and drone teams that stay in formation</h3><p><b>The challenge.</b> A group has to agree on position or speed using only a few messages between neighbours.</p><p><b>What we did.</b> Designed consensus controllers where only a few pinned agents know the target.</p><p><b>What you get.</b> Proof that the group converges, plus simulations.</p><p class='src'>IEEE Access, 2024</p><div class='also'><span>Also applies to</span><div class='chips'></div></div></article><article class='case' data-d='' data-a='energy mfg trans water'><div class='ch'><span class='sect'></span><span class='bd'></span></div><h3>Networks that survive delays and sudden jumps</h3><p><b>The challenge.</b> Messages arrive late and the system jumps without warning, as in vehicle convoys or power networks.</p><p><b>What we did.</b> Proved stability for multi-agent systems with delays and sudden state jumps.</p><p><b>What you get.</b> Conditions your engineers can check against their own network.</p><p class='src'>Nonlinear Analysis: Hybrid Systems, 2026</p><div class='also'><span>Also applies to</span><div class='chips'></div></div></article><article class='case' data-d='' data-a='chem energy trans mfg water'><div class='ch'><span class='sect'></span><span class='bd'></span></div><h3>Guaranteed safe operation with a safety tube</h3><p><b>The challenge.</b> Disturbances and switches push a system towards its limits and can leave the controller with no valid move.</p><p><b>What we did.</b> Designing a tube around the planned path so the system provably stays inside its limits.</p><p><b>What you get.</b> Written guarantees and reference code.</p><p class='src'>Research in progress</p><div class='also'><span>Also applies to</span><div class='chips'></div></div></article><article class='case' data-d='' data-a='energy mfg trans'><div class='ch'><span class='sect'></span><span class='bd'></span></div><h3>Settling within a guaranteed time</h3><p><b>The challenge.</b> Some systems must settle within a set time, not just eventually.</p><p><b>What we did.</b> Developed predictive controllers that stabilise switching systems in finite time.</p><p><b>What you get.</b> Settling-time guarantees for switching systems.</p><p class='src'>Indian Control Conference, 2025</p><div class='also'><span>Also applies to</span><div class='chips'></div></div></article></div><p class='note' style='margin-top:20px'>These are our own research projects and publications. Whatever your industry, ask us on the first call how they apply to you.</p></div></section>
-
 <section class="band" style="padding-top:0">
   <div class="wrap split">
     <div style="display:grid;gap:14px"><h2>What changes for you</h2><p class="mute">We measure success by what happens in your operation, not by the elegance of the maths.</p></div>
@@ -338,202 +107,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
     </div>
   </div>
 </section>
-
-<section class="band dark" id="proof">
-  <div class="wrap">
-    <h2>Built on €225,000+ of competitive research funding</h2>
-    <p class="lead" style="margin-top:14px">Before we offered these methods to clients, international funders reviewed and paid for the research behind them. That means you get approaches that have already passed independent expert scrutiny.</p>
-    <div class="fund">
-      <div class="frow"><div><b>Estonian Research Council</b><span>Smarter, safer control of multi-reactor chemical plants</span></div><div class="ftrack"><i style="width:100%"></i></div><b class="fval">€150,000+</b></div>
-      <div class="frow"><div><b>Alexander von Humboldt Foundation</b><span>Reliable control when signals are delayed and systems switch</span></div><div class="ftrack"><i style="width:47%"></i></div><b class="fval">€70,000+</b></div>
-      <div class="frow"><div><b>Slovak University of Technology</b><span>Predictive control for systems that change operating mode</span></div><div class="ftrack"><i style="width:3.3%"></i></div><b class="fval">Up to €5,000</b></div>
-    </div>
-    <p class="mute" style="margin-top:16px;max-width:70ch">Our research has also earned the European Commission's <strong style="color:#fff">Marie Skłodowska-Curie Seal of Excellence</strong>, given only to proposals rated excellent by EU evaluators.</p>
-    <div class="proof">
-      <div class="dcard">
-        <h3>The research behind our services</h3>
-        <p class="mute" style="font-size:15px">Our services rest on our own research in international peer-reviewed journals and conferences. A few examples:</p>
-        <ul class="pubs">
-          <li>Robotics and AI: reinforcement learning controllers for systems whose mode is switched externally<span>Conference paper, under review</span></li>
-          <li>Chemical plants: keeping reactors safe through recipe changes and disturbances<span>Conference paper, under review</span></li>
-          <li>Industrial automation: controllers that settle quickly after every mode change<span>Indian Control Conference, 2025</span></li>
-          <li>Robot and drone fleets: staying coordinated despite delays and sudden events<span>Nonlinear Analysis: Hybrid Systems, 2026</span></li>
-          <li>Sensor networks: steering a whole group by guiding only a few members<span>IEEE Access, 2024</span></li>
-          <li>Public health: when to use vaccination pulses versus continuous campaigns<span>Communications in Nonlinear Science and Numerical Simulation, 2025</span></li>
-          <li>Health crises: containing an epidemic when treatment supplies run out<span>Nonlinear Analysis: Modelling and Control, 2024</span></li>
-          <li>Health budgets: the best mix of treatment and vaccination<span>Alexandria Engineering Journal, 2023</span></li>
-        </ul>
-      </div>
-      <div style="display:grid;gap:16px;align-content:start">
-        <div class="dcard" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
-          <div><b style="font-size:34px;letter-spacing:-.02em">18</b><p class="mute" style="font-size:14px">peer-reviewed studies published</p></div>
-          <div><b style="font-size:34px;letter-spacing:-.02em">15+</b><p class="mute" style="font-size:14px">international journals trust us as reviewers, including IEEE</p></div>
-        </div>
-        <p class="mute" style="font-size:14px">Check our work yourself:</p>
-        <div class="links">
-          <p class="mute" style="font-size:14px;font-weight:600">Bhim Kumar</p>
-          <a href="https://scholar.google.com/citations?user=ct-i72MAAAAJ&amp;hl=en"><span>Google Scholar<small>Publications and citations</small></span>↗</a>
-          <a href="https://www.linkedin.com/in/bhim-kumar-88344695/"><span>LinkedIn<small>linkedin.com/in/bhim-kumar-88344695</small></span>↗</a>
-          <a href="https://www.researchgate.net/profile/Bhim-Kumar"><span>ResearchGate<small>Papers and full texts</small></span>↗</a>
-          <a href="https://sites.google.com/view/bhimkumar"><span>Personal website<small>sites.google.com/view/bhimkumar</small></span>↗</a>
-          <a href="https://www.scopus.com/authid/detail.uri?authorId=57214152469"><span>Scopus<small>Author ID 57214152469</small></span>↗</a>
-          <p class="mute" style="font-size:14px;font-weight:600;margin-top:8px">Shraddha Salwahan</p>
-          <a href="https://scholar.google.com/citations?user=7znGkkMAAAAJ&amp;hl=en"><span>Google Scholar<small>Publications and citations</small></span>↗</a>
-          <a href="https://www.scopus.com/authid/detail.uri?authorId=58257996500"><span>Scopus<small>Author ID 58257996500</small></span>↗</a>
-          <a href="https://orcid.org/0000-0001-7493-0444"><span>ORCID<small>0000-0001-7493-0444</small></span>↗</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="team">
-  <div class="wrap">
-    <h2>Who you'll work with</h2>
-    <p class="lead" style="margin-top:14px">Hybrid Control Consulting is an independent research consulting initiative led by two founders, both holding doctorates in mathematics from the Indian Institute of Technology Mandi, with research careers in control, optimisation and machine learning. The experts you speak to on the first call are the experts who deliver your project.</p>
-    <div class="people">
-      <div class="person"><div class="ph"><span class="av">BK</span><div><h3>Dr. Bhim Kumar</h3><p>Co-founder, industry and engineering projects</p></div></div><p>Leads our work with manufacturers, process plants, energy and robotics companies. He has led funded research on chemical reactor control, switching systems and reinforcement learning for robotics, with research appointments and visits in Estonia, Slovakia, Germany and India. Based in Tartu, Estonia.</p></div>
-      <div class="person"><div class="ph"><span class="av">SS</span><div><h3>Dr. Shraddha Salwahan</h3><p>Co-founder, public health and healthcare projects</p></div></div><p>Leads our work with health agencies, hospitals and med-tech teams. She builds the models that show when to vaccinate, how to allocate scarce treatment and how to schedule doses, and has taught numerical methods and mathematics for machine learning at university level. Based in Thiruvananthapuram, India.</p></div>
-    </div>
-    <div class="steps">
-      <div><h3>1. Free call</h3><p>45 minutes under NDA. Tell us the problem in your own words.</p></div>
-      <div><h3>2. Clear proposal</h3><p>A short written plan with scope, cost and timeline, agreed before work starts.</p></div>
-      <div><h3>3. Delivery</h3><p>Results at every stage, final handover with code, report and training.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="brief" style="padding-top:0">
-  <div class="wrap split">
-    <div style="display:grid;gap:14px;align-content:start">
-      <h2>Send us your problem</h2>
-      <p class="mute">A few sentences are enough. We reply within two working days.</p>
-      <p class="mute" style="margin-top:8px">Email us directly</p>
-      <p class="mailbig" id="mail">hybrid.control.con@gmail.com</p>
-      <p class="mute">We sign your NDA before you share details, and you own everything we deliver. Engagements can be arranged directly, through our university partners or through established expert platforms, whichever suits your organisation.</p>
-    </div>
-    <form id="f" novalidate style="position:relative">
-      <div class="row2">
-        <label for="nm">Your name<input id="nm" autocomplete="name"></label>
-        <label for="em">Work email<input id="em" type="email" autocomplete="email"></label>
-      </div>
-      <div class="row2">
-        <label for="org">Organisation<input id="org" autocomplete="organization"></label>
-        <label for="kind">Sector<select id="kind"><option>Private company</option><option>Government or public body</option><option>Semi-government</option><option>Start-up</option><option>University or R&amp;D lab</option></select></label>
-      </div>
-      <label for="area">Your sector or application<select id="area"></select></label>
-      <label for="msg">The problem, in your words<textarea id="msg" placeholder="e.g. Our reactor overshoots every time we change recipe and we lose a batch each week."></textarea></label>
-      <input id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-      <div><button class="btn" type="submit">Send message</button></div>
-      <div id="out" hidden></div>
-    </form>
-  </div>
-</section>
-
-<section class="band" style="padding-top:0">
-  <div class="wrap split">
-    <h2>Common questions</h2>
-    <div>
-      <details open><summary>We're not sure our problem fits.</summary><p>That's what the free call is for. Problems described as tuning, scheduling, dosing, planning or coordination usually fit.</p></details>
-      <details><summary>Do you work with our existing software and equipment?</summary><p>Yes. We deliver in MATLAB, Simulink or Python and adapt the solution to your existing controllers and data.</p></details>
-      <details><summary>Can you help us win research funding?</summary><p>Yes. We have won Humboldt, ETAG and university funding and can contribute to Horizon Europe and national proposals as technical experts, including through our university affiliations.</p></details><details><summary>How are engagements contracted?</summary><p>Hybrid Control Consulting currently operates as an independent consulting initiative. Depending on your needs, we work with you directly, through a university contract-research agreement, or through an expert platform that handles contracts and payments.</p></details>
-      <details><summary>Which industries do you cover?</summary><p>Any industry, public body or research organisation whose systems must be modelled, optimised or controlled. Our published work includes chemical processes, public health and multi-agent systems, and the same methods transfer to energy, manufacturing, transport, water, agriculture, finance, logistics and beyond.</p></details><details><summary>Can you show examples of past work?</summary><p>Yes. The projects above come from our funded research and publications, and the track record section links to the papers. We can share more on a call.</p></details><details><summary>Where do you work?</summary><p>From Tartu, Estonia and Thiruvananthapuram, India, remotely with clients anywhere, with on-site visits when a project needs them.</p></details>
-    </div>
-  </div>
-</section>
-
+<section class="band" style="padding-top:0"><div class="wrap"><h2>Explore</h2><div class="explore">
+<a href="services.html"><h3>Services</h3><p>Control, optimisation, machine learning and reinforcement learning for any industry.</p><span>See services →</span></a>
+<a href="healthcare.html"><h3>Healthcare</h3><p>How our methods support hospitals, public health, med-tech and pharma.</p><span>See healthcare →</span></a>
+<a href="projects.html"><h3>Projects</h3><p>Examples of our work, an interactive demo and projects by sector.</p><span>See projects →</span></a>
+<a href="about.html"><h3>About us</h3><p>The founders, €225,000+ in research funding and our published work.</p><span>About us →</span></a>
+</div></div></section>
+<section class="band dark"><div class="wrap ctaband"><div style="display:grid;gap:10px"><h2>Have a problem in mind?</h2><p class="lead">A few sentences are enough. We reply within two working days.</p></div><a class="btn" href="contact.html">Describe your problem</a></div></section>
+</main>
 <footer class="band" style="padding-block:28px">
   <div class="wrap">
     <div><strong style="color:var(--ink)">Hybrid Control Consulting</strong><br>Independent research consulting initiative<br>Tartu, Estonia and Thiruvananthapuram, India</div>
+    <nav class="fnav" aria-label="Footer"><a href="index.html">Home</a><a href="services.html">Services</a><a href="healthcare.html">Healthcare</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
     <div>hybrid.control.con@gmail.com</div>
   </div>
 </footer>
-
-<script>
-{
-const ic={
- plant:'<rect x="4" y="20" width="36" height="20" fill="#ff4f00"/><rect x="8" y="6" width="7" height="16" fill="currentColor"/><rect x="20" y="12" width="7" height="10" fill="currentColor"/>',
- energy:'<path d="M26 2 L10 26 h12 l-4 16 l16 -24 h-12z" fill="#ff4f00"/>',
- drone:'<rect x="14" y="19" width="16" height="7" rx="3" fill="currentColor"/><ellipse cx="9" cy="14" rx="8" ry="2.5" fill="#ff4f00"/><ellipse cx="35" cy="14" rx="8" ry="2.5" fill="#ff4f00"/><path d="M10 15 l6 6 M34 15 l-6 6" stroke="currentColor" stroke-width="2.5"/>',
- health:'<rect x="17" y="4" width="10" height="36" fill="#ff4f00"/><rect x="4" y="17" width="36" height="10" fill="#ff4f00"/>',
- dose:'<rect x="6" y="16" width="32" height="12" rx="6" fill="currentColor"/><rect x="6" y="16" width="16" height="12" rx="6" fill="#ff4f00"/>',
- factory:'<circle cx="22" cy="22" r="14" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="6 4"/><circle cx="22" cy="22" r="5" fill="#ff4f00"/>',
- net:'<circle cx="8" cy="22" r="5" fill="currentColor"/><circle cx="36" cy="10" r="5" fill="currentColor"/><circle cx="36" cy="34" r="5" fill="#ff4f00"/><path d="M8 22 L36 10 M8 22 L36 34" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 3"/>',
- ai:'<rect x="8" y="8" width="28" height="28" rx="5" fill="currentColor"/><rect x="15" y="15" width="14" height="14" fill="#ff4f00"/>'
-};
-const apps=[
- ['plant','Chemical and process plants','"Every time we switch product, the reactor overshoots and we lose a batch."','Smooth changeovers and steady quality'],
- ['energy','Energy and microgrids','"Solar and batteries switch in and out and our voltage keeps swinging."','Stable supply as sources come and go'],
- ['drone','Robots, drones and vehicles','"Our fleet drifts apart when communication drops."','Teams that stay coordinated on patchy links'],
- ['health','Public health agencies','"We have a fixed vaccine budget. When and where should we spend it?"','A tested policy, ready to present to decision-makers'],
- ['dose','Healthcare and med-tech','"How do we schedule doses so levels stay in the safe range?"','Dosing schedules checked against a patient model'],
- ['factory','Manufacturing and logistics','"Our line runs several products and each switch costs hours."','Faster switches with less downtime'],
- ['net','Remote and networked operation','"Our sensor data arrives late, so the controller reacts too late."','Control that stays reliable despite delays'],
- ['ai','AI and learning-based systems','"Our learned controller works in testing but we can\'t be sure it\'s safe."','Learning systems checked against safety limits']
-];
-document.getElementById('appgrid').innerHTML=apps.map(a=>`<article class="app"><svg viewBox="0 0 44 44" aria-hidden="true">${ic[a[0]]}</svg><h3>${a[1]}</h3><p class="q">${a[2]}</p><p class="g"><b>You get:</b> ${a[3]}</p></article>`).join('');
-document.getElementById('area').innerHTML=apps.map(a=>`<option>${a[1]}</option>`).join('')+'<option>Machine learning or reinforcement learning</option><option>Another industry or sector</option>';
-
-const ch=[
- ['The problem','Your plant overshoots at every changeover, your vaccine budget runs short, your drones drift apart. Systems that switch and change are hard to keep under control.'],
- ['We listen','A free call under NDA with both founders. You explain the problem in your own words; we tell you honestly whether we can help.'],
- ['We build a model','We turn your data into a digital model of your system, using physics, machine learning or both, so solutions can be tested safely before anything touches the real operation.'],
- ['We design and test','We design the controller, policy or learning agent and test it in simulation until it keeps your system steady and inside its limits.'],
- ['You get it running','We hand over documented code and a clear report, and train your team. The solution is yours.'],
- ['Wherever you are','We work from Estonia and India, remotely with clients anywhere, and visit on site when the project needs it.']
-];
-const D=6000,N=ch.length;
-const scenes=[...document.querySelectorAll('.scene')],film=document.getElementById('film');
-const cap=document.getElementById('cap'),chap=document.getElementById('chap'),track=document.getElementById('track'),time=document.getElementById('time'),play=document.getElementById('play'),pico=document.getElementById('pico');
-chap.innerHTML=ch.map((c,i)=>`<button data-i="${i}"><em>${i+1}</em><span><strong>${c[0]}</strong><small>${c[1].split('. ')[0]}.</small></span></button>`).join('');
-track.innerHTML=ch.map(()=>'<span><i></i></span>').join('');
-const bars=[...track.querySelectorAll('i')],btns=[...chap.querySelectorAll('button')];
-let s=1;const rnd=()=>(s=s*16807%2147483647)/2147483647;
-document.getElementById('dots').innerHTML=Array.from({length:22},(_,i)=>{const x=95+i*17,y=(()=>{const t=i/21;return 320-190*Math.sin(t*3.2)*(t<.5?1:.6)-80*t})()+(rnd()-.5)*40;return `<circle class="pop" style="animation-delay:${(i*0.04).toFixed(2)}s" cx="${x}" cy="${y.toFixed(0)}" r="6" fill="var(--mute)"/>`}).join('');
-document.getElementById('remote').innerHTML=Array.from({length:9},(_,i)=>{const t=.08+i*.105,x=-40+880*t,y=470-2*(1-t)*t*700;return `<circle class="pop" style="animation-delay:${(1.4+i*.15).toFixed(2)}s" cx="${x.toFixed(0)}" cy="${(y+0).toFixed(0)}" r="7" fill="var(--ink)"/>`}).join('');
-const fmt=ms=>{const x=Math.floor(ms/1000);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
-let cur=0,el=0,last=null,on=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-const show=i=>{cur=i;el=0;scenes.forEach((g,k)=>{g.classList.remove('on');if(k===i){void g.getBBox();g.classList.add('on')}});btns.forEach((b,k)=>b.classList.toggle('on',k===i));cap.innerHTML=`<b>${i+1} of ${N}: ${ch[i][0]}</b>${ch[i][1]}`;bars.forEach((b,k)=>b.style.width=k<i?'100%':'0')};
-const setPlay=v=>{on=v;film.classList.toggle('paused',!v);play.setAttribute('aria-label',v?'Pause':'Play');pico.innerHTML=v?'<rect x="3" y="2" width="4" height="12" fill="currentColor"/><rect x="9" y="2" width="4" height="12" fill="currentColor"/>':'<path d="M4 2 L14 8 L4 14z" fill="currentColor"/>';last=null};
-const tick=t=>{if(on){if(last!=null)el+=t-last;last=t;if(el>=D){show((cur+1)%N)}}else last=null;bars[cur].style.width=Math.min(100,el/D*100)+'%';time.textContent=fmt(cur*D+el)+' / '+fmt(N*D);requestAnimationFrame(tick)};
-btns.forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.i);setPlay(true)}));
-play.addEventListener('click',()=>setPlay(!on));
-show(0);setPlay(on);requestAnimationFrame(tick);
-
-(()=>{const svg=document.getElementById('ma');if(!svg)return;const NS='http://www.w3.org/2000/svg',cx=240,cy=135,R=82;const F=[[0,0]];for(let i=0;i<6;i++){const a=i*Math.PI/3-Math.PI/2;F.push([R*Math.cos(a),R*Math.sin(a)])}const E=[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[1,2],[2,3],[3,4],[4,5],[5,6],[6,1]];const nb=F.map(()=>[]);E.forEach(([a,b])=>{nb[a].push(b);nb[b].push(a)});const lg=document.getElementById('ma-l'),ag=document.getElementById('ma-a');const mk=(t,at)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);return e};const lines=E.map(()=>lg.appendChild(mk('line',{stroke:'var(--mute)','stroke-width':1.5,opacity:.6})));const dots=F.map((_,i)=>ag.appendChild(mk('circle',{r:i?8:11,fill:i?'var(--ink)':'#ff4f00'})));let p,n=0;const reset=()=>{p=F.map(()=>[30+Math.random()*420,30+Math.random()*210]);n=0};const drawMa=()=>{E.forEach(([a,b],i)=>{const l=lines[i];l.setAttribute('x1',p[a][0]);l.setAttribute('y1',p[a][1]);l.setAttribute('x2',p[b][0]);l.setAttribute('y2',p[b][1])});dots.forEach((d,i)=>{d.setAttribute('cx',p[i][0]);d.setAttribute('cy',p[i][1])})};const step=()=>{const e=p.map((a,i)=>[a[0]-cx-F[i][0],a[1]-cy-F[i][1]]);p.forEach((a,i)=>{let sx=0,sy=0;nb[i].forEach(j=>{sx+=e[j][0]-e[i][0];sy+=e[j][1]-e[i][1]});if(!i){sx-=1.5*e[i][0];sy-=1.5*e[i][1]}a[0]+=.05*sx;a[1]+=.05*sy})};reset();if(matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<500;i++)step();drawMa()}else{let vis=true;const loop=()=>{if(vis){step();drawMa();if(++n>560)reset()}requestAnimationFrame(loop)};const io=new IntersectionObserver(en=>{vis=en[0].isIntersecting});io.observe(svg);loop()}})();
-
-(()=>{const q=id=>document.getElementById(id),svg=q('sim');if(!svg)return;let S=7,seed=0,R=null;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};const A=[1.12,.95,1.25],N=120,L=3,YR=4;const draw=()=>{if(!R)return;const W=Math.max(300,svg.clientWidth||700),H=W<520?240:300,m={l:34,r:12,t:12,b:44},iw=W-m.l-m.r,ih=H-m.t-m.b;svg.setAttribute('viewBox','0 0 '+W+' '+H);const X=k=>m.l+k/N*iw,Y=v=>m.t+ih/2-Math.max(-YR,Math.min(YR,v))/YR*ih/2,P=a=>a.map((v,k)=>(k?'L':'M')+X(k).toFixed(1)+','+Y(v).toFixed(1)).join('');let g='';[-2,0,2].forEach(v=>{g+=`<line x1='${m.l}' x2='${m.l+iw}' y1='${Y(v)}' y2='${Y(v)}' stroke='var(--rule)'/><text x='${m.l-6}' y='${Y(v)+4}' text-anchor='end'>${v}</text>`});[-L,L].forEach(v=>{g+=`<line x1='${m.l}' x2='${m.l+iw}' y1='${Y(v)}' y2='${Y(v)}' stroke='var(--mute)' stroke-dasharray='5 4'/>`});g+=`<text x='${m.l+iw-2}' y='${Y(L)-6}' text-anchor='end'>safety limit</text><text x='${m.l+iw-2}' y='${Y(-L)+16}' text-anchor='end'>safety limit</text>`;const cols=['var(--rule)','color-mix(in srgb,var(--mute) 45%,var(--card))','var(--orsoft)'],sy=m.t+ih+8;R.md.forEach((md,k)=>{g+=`<rect x='${X(k)}' y='${sy}' width='${X(k+1)-X(k)+.5}' height='14' fill='${cols[md]}'/>`});g+=`<path d='${P(R.o)}' fill='none' stroke='var(--mute)' stroke-width='2' stroke-dasharray='6 4'/><path d='${P(R.c)}' fill='none' stroke='#ff4f00' stroke-width='3.5' stroke-linejoin='round'/>`;if(R.vi>=0)g+=`<circle cx='${X(R.vi)}' cy='${Y(R.o[R.vi])}' r='5' fill='var(--card)' stroke='var(--ink)' stroke-width='2'/>`;g+=`<text x='${m.l}' y='${H-6}'>Strip: which mode is active</text><text x='${m.l+iw}' y='${H-6}' text-anchor='end'>time →</text>`;svg.innerHTML=g};const run=()=>{seed=S;const d=+q('dist').value,per=+q('per').value,late=q('late').checked;q('dv').textContent=d.toFixed(2);q('pv').textContent=per+' steps';const w=[],md=[];let cu=0;for(let k=0;k<N;k++){if(k%per===0)cu=Math.floor(rnd()*3);md.push(cu);w.push((rnd()*2-1)*d)}const o=[2],c=[2];for(let k=0;k<N;k++){o.push(A[md[k]]*o[k]+w[k]);const mm=late&&k>0?md[k-1]:md[k];const u=Math.max(-1.2,Math.min(1.2,-(A[mm]-.3)*c[k]));c.push(A[md[k]]*c[k]+u+w[k])}const pk=a=>Math.max(...a.map(Math.abs)),vi=o.findIndex(x=>Math.abs(x)>L),cv=c.findIndex(x=>Math.abs(x)>L);R={o,c,md,vi};q('ro1').textContent=vi<0?'Stays inside (peak '+pk(o).toFixed(1)+')':'Crosses the limit at step '+vi;q('ro2').textContent=cv<0?'Stays inside (peak '+pk(c).toFixed(1)+')':'Crosses the limit at step '+cv;q('ro3').textContent=md.filter((x,k)=>k&&x!==md[k-1]).length+' mode changes';draw()};['dist','per','late'].forEach(id=>q(id).addEventListener('input',run));q('again').addEventListener('click',()=>{S+=1;run()});new ResizeObserver(draw).observe(svg);run()})();
-(()=>{const bx=[...document.querySelectorAll('.sig')],r=document.getElementById('fitres'),add=document.getElementById('fitadd');if(!r)return;const T=['Nothing ticked yet. Tick what applies and we will suggest a first step.','This may not need advanced control, but a short feasibility study (1 to 2 weeks) would tell you for sure.','Likely a control problem. A feasibility study (1 to 2 weeks) would confirm the right method.','Good fit. A proof of concept (4 to 8 weeks) on your data would give you evidence before you invest.','Good fit. A proof of concept (4 to 8 weeks) on your data would give you evidence before you invest.','Strong fit. We would suggest a proof of concept first, then a full project.','Strong fit. We would suggest a proof of concept first, then a full project.'];const upd=()=>{const n=bx.filter(b=>b.checked).length;r.textContent=(n?n+' of '+bx.length+' signals apply. ':'')+T[n];add.hidden=!n};bx.forEach(b=>b.addEventListener('change',upd));add.addEventListener('click',()=>{const l=bx.filter(b=>b.checked).map(b=>b.parentElement.textContent.trim());const m=document.getElementById('msg');m.value='What applies to us: '+l.join('; ')+'. '+m.value});upd()})();
-(()=>{const L={chem:'Chemical and process',energy:'Energy and power',mfg:'Manufacturing and robotics',trans:'Transport and aerospace',health:'Healthcare and public health',water:'Water and environment',food:'Agriculture and food'};const cards=[...document.querySelectorAll('.case')],fb=[...document.querySelectorAll('.fbtn')],cnt=document.getElementById('ccount');if(!cnt)return;const sp=s=>(s||'').split(' ').filter(Boolean);cards.forEach(c=>{const d=sp(c.dataset.d),a=sp(c.dataset.a);c.querySelector('.sect').textContent=d.length?d.map(k=>L[k]).join(' / '):'Method used across sectors';c.querySelector('.chips').innerHTML=a.map(k=>`<span>${L[k]}</span>`).join('');c.querySelector('.also').hidden=!a.length});const apply=k=>{fb.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===k)));let n=0;cards.forEach(c=>{const dir=k==='all'||sp(c.dataset.d).includes(k),tr=sp(c.dataset.a).includes(k),vis=dir||tr;c.hidden=!vis;if(vis){n++;c.querySelector('.bd').textContent=k==='all'?'':dir?'Our research area':'Method carries over'}});cnt.textContent=n+(n===1?' project':' projects')+' shown'};fb.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.f)));apply('all')})();
-(()=>{const b=document.getElementById('th'),r=document.documentElement;if(!b)return;const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const lab=()=>{b.textContent=cur()==='dark'?'Light mode':'Dark mode'};lab();b.addEventListener('click',()=>{r.dataset.theme=cur()==='dark'?'light':'dark';lab()})})();
-(()=>{const svg=document.getElementById('hcfig');if(!svg)return;const W=480,H=300,m={l:44,r:16,t:20,b:64},iw=W-m.l-m.r,ih=H-m.t-m.b;const X=t=>m.l+t/24*iw,Y=v=>m.t+ih-(v-40)/(300-40)*ih;const meals=[7.5,12.5,19];const g=(t,base,amp,tau)=>base+meals.reduce((a,tm)=>t>tm?a+amp*((t-tm)/tau)*Math.exp(1-(t-tm)/tau):a,0);const P=f=>{let d='';for(let i=0;i<=240;i++){const t=i/10;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1)}return d};let h='';h+=`<rect x='${m.l}' y='${Y(180)}' width='${iw}' height='${Y(70)-Y(180)}' fill='var(--orsoft)'/>`;[70,180].forEach(v=>{h+=`<line x1='${m.l}' x2='${m.l+iw}' y1='${Y(v)}' y2='${Y(v)}' stroke='var(--mute)' stroke-dasharray='4 4'/><text x='${m.l-6}' y='${Y(v)+4}' text-anchor='end'>${v}</text>`});h+=`<text x='${m.l+6}' y='${Y(70)-8}'>Target range</text><text x='${m.l}' y='13'>Glucose (mg/dL)</text>`;h+=`<path class='gdraw' pathLength='1' d='${P(t=>g(t,135,120,1.1))}' fill='none' stroke='var(--mute)' stroke-width='3'/>`;h+=`<path class='gdraw' pathLength='1' d='${P(t=>g(t,112,52,0.9))}' fill='none' stroke='#ff4f00' stroke-width='4'/>`;const by=m.t+ih+10;meals.forEach(tm=>{const x=X(tm-0.3);h+=`<rect x='${x-5}' y='${by}' width='10' height='18' rx='2' fill='#ff4f00'/><text x='${x+9}' y='${by+14}'>dose</text>`});[0,6,12,18,24].forEach(t=>{h+=`<text x='${X(t)}' y='${H-8}' text-anchor='${t===0?'start':t===24?'end':'middle'}'>${String(t).padStart(2,'0')}:00</text>`});h+=`<text x='${m.l+iw}' y='${Y(285)}' text-anchor='end'>without optimised dosing</text>`;svg.innerHTML=h})();
-const f=document.getElementById('f'),out=document.getElementById('out');
-const v=id=>document.getElementById(id).value.trim();
-const esc=x=>x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-f.addEventListener('submit',async e=>{
-  e.preventDefault();
-  out.hidden=false;out.className='done';
-  if(!v('nm')||!v('em')||!v('msg')){out.textContent='Please fill in your name, email and a short description of the problem.';return}
-  if(document.getElementById('hp').value){return}
-  const to=document.getElementById('mail').textContent.trim();
-  const subj=`Problem brief: ${v('area')} (${v('kind')})`;
-  const body=`Name: ${v('nm')}\nEmail: ${v('em')}\nOrganisation: ${v('org')}\nSector: ${v('kind')}\nApplication: ${v('area')}\n\n${v('msg')}`;
-  const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending...';
-  out.textContent='Sending your message...';
-  try{
-    const r=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:subj,_template:'table',_replyto:v('em'),Name:v('nm'),Email:v('em'),Organisation:v('org'),Sector:v('kind'),Application:v('area'),Message:v('msg')})});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||String(j.success)!=='true')throw new Error('send failed');
-    out.textContent='Thank you. Your message has been sent and we will reply within two working days.';
-    ['nm','em','org','msg'].forEach(id=>document.getElementById(id).value='');
-  }catch(err){
-    const gm=`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-    const href=`mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-    out.innerHTML=`We could not send it automatically. <a href="${esc(gm)}" target="_blank" rel="noopener"><strong>Send it with Gmail</strong></a>, use <a href="${esc(href)}">another email app</a>, or write to <code>${esc(to)}</code>.`;
-  }finally{btn.disabled=false;btn.textContent='Send message'}
-});
-}
-</script>
-
+<script src="site.js"></script>
 </body>
 </html>

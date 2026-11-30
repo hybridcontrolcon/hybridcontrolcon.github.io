@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Healthcare | Hybrid Control Consulting</title>
+<meta name="description" content="Modelling, optimisation and machine learning for hospitals, public health, med-tech and pharma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 20 L8 20 L8 6 L14 6 L14 16 L24 16" fill="none" stroke="#ff4f00" stroke-width="3" stroke-linejoin="round"/></svg>Hybrid Control Consulting</a>
+    <nav aria-label="Main"><a href="index.html">Home</a><a href="services.html">Services</a><a href="healthcare.html" aria-current="page">Healthcare</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <button class="btn ghost sm" id="th" type="button">Dark mode</button><a class="btn" href="contact.html">Send a problem</a>
+  </div>
+</header>
+<main>
+<section class="band pagehead"><div class="wrap"><h1>Healthcare</h1><p class="lead">Modelling, optimisation and machine learning for hospitals, public health agencies, med-tech developers and pharma.</p></div></section>
+<section class="band" id="health" style="padding-top:0">
+  <div class="wrap">
+    <h2>How it works: one example, step by step</h2>
+    <p class="lead" style="margin-top:14px">Healthcare is full of systems that change over time: patients, hospitals and epidemics. Here is one example from our research, step by step: planning insulin doses for people with type 1 diabetes.</p>
+    <div class="hc">
+      <ol class="hsteps">
+        <li><em>1</em><div><h3>Start from the data</h3><p>Glucose readings, meal times and current dosing, from monitors, records or clinical studies.</p></div></li>
+        <li><em>2</em><div><h3>Build a patient model</h3><p>An established glucose-insulin model, extended to capture how meals are absorbed, and fitted to the data.</p></div></li>
+        <li><em>3</em><div><h3>Optimise the dosing schedule</h3><p>Optimal control theory works out when and how much to dose, treating each dose as a short pulse rather than a continuous flow.</p></div></li>
+        <li><em>4</em><div><h3>Check it stays in the safe range</h3><p>Every schedule is tested in simulation to keep glucose inside the commonly used 70 to 180 mg/dL target range, across many meal scenarios.</p></div></li>
+        <li><em>5</em><div><h3>Support the clinical decision</h3><p>The result is a decision-support tool for clinicians and med-tech developers, ready for clinical validation and regulatory review.</p></div></li>
+      </ol>
+      <figure class="hfig">
+        <svg id="hcfig" viewBox="0 0 480 300" role="img" aria-label="Chart of blood glucose over one day: without an optimised schedule it rises above the 180 mg/dL target after meals; with optimised insulin pulses it stays inside the 70 to 180 range"></svg>
+        <figcaption>Illustrative simulation over one day. Grey: glucose with an unadjusted schedule. Orange: glucose with optimised insulin pulses (bars), kept within the target range.</figcaption>
+      </figure>
+    </div>
+    <div class="huses">
+      <div><h3>Hospitals</h3><p>Forecast bed and intensive-care demand and plan staff and capacity ahead of peaks.</p></div>
+      <div><h3>Public health agencies</h3><p>Time vaccination campaigns and allocate scarce treatment under a fixed budget.</p></div>
+      <div><h3>Med-tech developers</h3><p>Control algorithms for infusion pumps, closed-loop insulin systems and other dosing devices.</p></div>
+      <div><h3>Pharma and clinical research</h3><p>Dosing schedules and treatment strategies explored in simulation before costly trials.</p></div>
+      <div><h3>Health insurers and planners</h3><p>Scenario models that show the long-term effect of prevention and treatment policies.</p></div>
+      <div><h3>Digital health start-ups</h3><p>Machine learning models that learn from patient data while staying within safe limits.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band dark"><div class="wrap ctaband"><div style="display:grid;gap:10px"><h2>Have a problem in mind?</h2><p class="lead">A few sentences are enough. We reply within two working days.</p></div><a class="btn" href="contact.html">Describe your problem</a></div></section>
+</main>
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <div><strong style="color:var(--ink)">Hybrid Control Consulting</strong><br>Independent research consulting initiative<br>Tartu, Estonia and Thiruvananthapuram, India</div>
+    <nav class="fnav" aria-label="Footer"><a href="index.html">Home</a><a href="services.html">Services</a><a href="healthcare.html">Healthcare</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <div>hybrid.control.con@gmail.com</div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
