@@ -527,8 +527,9 @@ f.addEventListener('submit',async e=>{
     out.textContent='Thank you. Your message has been sent and we will reply within two working days.';
     ['nm','em','org','msg'].forEach(id=>document.getElementById(id).value='');
   }catch(err){
+    const gm=`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
     const href=`mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-    out.innerHTML=`We could not send it automatically. <a href="${esc(href)}"><strong>Open it in your email app</strong></a>, or send it to <code>${esc(to)}</code>.`;
+    out.innerHTML=`We could not send it automatically. <a href="${esc(gm)}" target="_blank" rel="noopener"><strong>Send it with Gmail</strong></a>, use <a href="${esc(href)}">another email app</a>, or write to <code>${esc(to)}</code>.`;
   }finally{btn.disabled=false;btn.textContent='Send message'}
 });
 }
