@@ -412,7 +412,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
       <p class="mailbig" id="mail">hybrid.control.con@gmail.com</p>
       <p class="mute">We sign your NDA before you share details, and you own everything we deliver. Engagements can be arranged directly, through our university partners or through established expert platforms, whichever suits your organisation.</p>
     </div>
-    <form id="f" novalidate>
+    <form id="f" novalidate style="position:relative">
       <div class="row2">
         <label for="nm">Your name<input id="nm" autocomplete="name"></label>
         <label for="em">Work email<input id="em" type="email" autocomplete="email"></label>
@@ -423,7 +423,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
       </div>
       <label for="area">Your sector or application<select id="area"></select></label>
       <label for="msg">The problem, in your words<textarea id="msg" placeholder="e.g. Our reactor overshoots every time we change recipe and we lose a batch each week."></textarea></label>
-      <div><button class="btn" type="submit">Prepare my message</button></div>
+      <input id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div><button class="btn" type="submit">Send message</button></div>
       <div id="out" hidden></div>
     </form>
   </div>
@@ -509,15 +510,26 @@ show(0);setPlay(on);requestAnimationFrame(tick);
 const f=document.getElementById('f'),out=document.getElementById('out');
 const v=id=>document.getElementById(id).value.trim();
 const esc=x=>x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-f.addEventListener('submit',e=>{
+f.addEventListener('submit',async e=>{
   e.preventDefault();
   out.hidden=false;out.className='done';
   if(!v('nm')||!v('em')||!v('msg')){out.textContent='Please fill in your name, email and a short description of the problem.';return}
+  if(document.getElementById('hp').value){return}
   const to=document.getElementById('mail').textContent.trim();
   const subj=`Problem brief: ${v('area')} (${v('kind')})`;
   const body=`Name: ${v('nm')}\nEmail: ${v('em')}\nOrganisation: ${v('org')}\nSector: ${v('kind')}\nApplication: ${v('area')}\n\n${v('msg')}`;
-  const href=`mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-  out.innerHTML=`Your message is ready. <a href="${esc(href)}"><strong>Open it in your email app</strong></a>, or copy it and send it to <code>${esc(to)}</code>. Nothing has been sent yet.`;
+  const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending...';
+  out.textContent='Sending your message...';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:subj,_template:'table',_replyto:v('em'),Name:v('nm'),Email:v('em'),Organisation:v('org'),Sector:v('kind'),Application:v('area'),Message:v('msg')})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)!=='true')throw new Error('send failed');
+    out.textContent='Thank you. Your message has been sent and we will reply within two working days.';
+    ['nm','em','org','msg'].forEach(id=>document.getElementById(id).value='');
+  }catch(err){
+    const href=`mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    out.innerHTML=`We could not send it automatically. <a href="${esc(href)}"><strong>Open it in your email app</strong></a>, or send it to <code>${esc(to)}</code>.`;
+  }finally{btn.disabled=false;btn.textContent='Send message'}
 });
 }
 </script>
