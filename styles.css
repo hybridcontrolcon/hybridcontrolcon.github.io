@@ -199,3 +199,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
 .avimg{width:128px;height:128px;border-radius:14px;object-fit:cover;flex:none;border:1px solid var(--rule);background:var(--card)}
 .person .ph{gap:20px}
 @media(max-width:640px){.avimg{width:96px;height:96px}}
+
+.kick{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--or);margin-bottom:10px}
+.aud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.aud article,.price article{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:24px;display:grid;gap:12px;align-content:start}
+.aud .tag{font-size:13px;font-weight:700;color:var(--or)}
+.aud .q{font-style:italic;color:var(--mute);border-left:3px solid var(--or);padding-left:12px}
+.aud ul,.price ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.aud li,.price li{padding-left:22px;position:relative}
+.aud li::before,.price li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border-left:2px solid var(--or);border-bottom:2px solid var(--or);transform:rotate(-45deg)}
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.price article.hi{border:2px solid var(--or)}
+.price .fig{font-size:clamp(34px,4vw,48px);font-weight:600;letter-spacing:-.03em;line-height:1;display:grid;gap:6px}
+.price .fig small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--mute)}
+.price .ex{font-size:15px;background:var(--orsoft);border-radius:8px;padding:12px 14px}
+.price .inc{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-top:1px solid var(--rule);padding-top:12px}
+.flow{list-style:none;counter-reset:f;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.flow li{counter-increment:f;display:grid;gap:4px;border-top:3px solid var(--or);padding-top:12px}
+.flow li::before{content:counter(f);font-weight:700;color:var(--or);font-size:22px}
+.flow span{font-size:15px;color:var(--mute)}
+@media(max-width:1000px){.aud,.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.price{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.aud,.flow{grid-template-columns:minmax(0,1fr)}}
