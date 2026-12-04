@@ -238,3 +238,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
 .pair figcaption b.good{color:var(--or)}
 @media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.stats,.pair{grid-template-columns:minmax(0,1fr)}}
+
+.viz .vbox{height:clamp(200px,24vw,320px);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:22px;display:grid;align-content:center;gap:18px}
+.vt{font-size:14px;font-weight:600;color:var(--mute)}
+.vrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:15px}
+.vbar{height:22px;border-radius:4px;background:color-mix(in srgb,var(--mute) 22%,transparent);overflow:hidden}
+.vbar i{display:block;height:100%;background:var(--or)}
+.vrow b.good,.pair b.good{color:var(--or)}
+.vrow b.bad{color:var(--ink)}
+.scale{position:relative;height:30px;border-radius:4px;background:color-mix(in srgb,var(--mute) 22%,transparent);margin-top:34px}
+.scale .zone{position:absolute;left:71.6%;right:0;top:0;bottom:0;background:var(--orsoft);border-radius:0 4px 4px 0}
+.scale .mk{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--ink)}
+.scale .mk em{position:absolute;bottom:100%;left:50%;transform:translateX(-60%);white-space:nowrap;font:600 13px Geist,system-ui,sans-serif;font-style:normal;margin-bottom:4px}
+.scale .pt{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--card)}
+.scale .pt.good{background:var(--or)}.scale .pt.bad{background:var(--ink)}
+.scale .pt em{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:8px;font:600 13px Geist,system-ui,sans-serif;font-style:normal;color:var(--ink)}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:12px}
+.vleg{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.vleg .sw{width:14px;height:14px;border-radius:3px;background:var(--orsoft);border:1px solid var(--or)}
